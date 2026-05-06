@@ -1,11 +1,14 @@
 import { motion } from 'framer-motion'
 
 const photos = [
-  { id: 1, src: "foto1.jpg", alt: "Memory 1", size: "col-span-1 row-span-1" },
-  { id: 2, src: "foto3.jpg", alt: "Memory 2", size: "col-span-1 row-span-2 md:col-span-2 md:row-span-2" },
-  { id: 3, src: "foto2.jpg", alt: "Memory 3", size: "col-span-1 row-span-1 md:col-span-1 md:row-span-1" },
-  { id: 4, src: "foto4.jpg", alt: "Memory 4", size: "col-span-1 row-span-2 md:col-span-1 md:row-span-2" },
-  { id: 5, src: "foto5.jpg", alt: "Memory 5", size: "col-span-2 row-span-1 md:col-span-2 md:row-span-1" },
+  { id: 1, src: "foto1.jpg", alt: "Memory 1", size:"col-span-2 row-span-3" },
+  { id: 2, src: "foto2.jpg", alt: "Memory 2", size: "col-span-1 row-span-2"  },
+  { id: 3, src: "foto3.jpg", alt: "Memory 3", size: "col-span-1 row-span-1" },
+  { id: 4, src: "foto4.jpg", alt: "Memory 4", size: "col-span-1 row-span-1"  },
+  { id: 5, src: "foto5.jpg", alt: "Memory 5", size: "col-span-2 row-span-3"  },
+  { id: 6, src: "foto6.jpg", alt: "Memory 6", size: "col-span-1 row-span-2"  },
+  { id: 7, src: "foto7.jpg", alt: "Memory 7", size: "col-span-1 row-span-2"  },
+
 ];
 
 export default function PhotoGallery() {
@@ -19,15 +22,15 @@ export default function PhotoGallery() {
           transition={{ duration: 1 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-serif text-navy mb-4">Самый прекрасный человек на свете!✨</h2>
-          <div className="w-12 h-px bg-gold mx-auto" />
+          <h2 className="text-3xl md:text-5xl font-serif text-navy mb-4">Незабываемые моменты!✨</h2>
+          <div className="w-14 h-px bg-gold mx-auto" />
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 grid-rows-none md:grid-rows-3 gap-4 md:gap-6 auto-rows-[200px] md:auto-rows-[250px]">
+       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 auto-rows-[180px]" >
           {photos.map((photo, index) => (
             <motion.div
               key={photo.id}
-              className={`relative overflow-hidden group border-[0.5px] border-gold/20 p-1 md:p-2 bg-white shadow-sm ${photo.size}`}
+              className={`relative overflow-hidden group border border-gold/20 p-2 bg-white shadow-sm rounded-xl ${photo.size}`}
               initial={{ opacity: 0, scale: 0.95 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -38,7 +41,7 @@ export default function PhotoGallery() {
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  className="w-full h-full object-cover transform scale-105 group-hover:scale-100 transition-transform duration-1000 ease-[0.22,1,0.36,1] filter grayscale-[30%] group-hover:grayscale-0 sepia-[10%] group-hover:sepia-0"
+                  className="w-full h-auto object-cover transform scale-105 group-hover:scale-100 transition-transform duration-700 ease-[0.22,1,0.36,1] rounded-xl"
                 />
               </div>
             </motion.div>

@@ -1,12 +1,12 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState,  useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import confetti from 'canvas-confetti'
 
 export default function SurpriseElement() {
   const [isOpen, setIsOpen] = useState(false);
   const [displayedText, setDisplayedText] = useState('');
-  const message = "Счастье любит тишину.🤫❤️";
-  
+  const message = "Спасибо, Пончик. За всё, за всё. За то что вы всегда рядом, за то что всегда поддерживаете, за то что вы и в горе и в радости со мной рядом. Я вас Ценю, Уважаю и просто Обожаю❤️";
+
   const handleReveal = () => {
     if (!isOpen) {
       setIsOpen(true);
